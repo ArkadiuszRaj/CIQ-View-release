@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="36" fill="#1f2a36"/>
+  <!-- slanted edge -->
+  <path d="M40 216 L118 216 L98 40 L40 40 Z" fill="#e8edf2"/>
+  <path d="M98 40 L118 216 L216 216 L216 40 Z" fill="#3a4a5c"/>
+  <!-- MTF curve -->
+  <path d="M40 64 C 92 66, 120 118, 150 160 S 196 206, 216 208" fill="none" stroke="#ffb020" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="139" cy="144" r="10" fill="#ffb020"/>
+</svg>
