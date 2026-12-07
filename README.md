@@ -1,0 +1,84 @@
+<p align="center">
+  <img src="ciq-viewer.svg" width="112" alt="CIQ View">
+</p>
+
+<h1 align="center">CIQ View</h1>
+
+<p align="center">Test chart photos measured by ciq-worker: MTF, colour, noise, vignetting, the sensor; reports</p>
+
+The web front end of [ciq-worker](https://github.com/ArkadiuszRaj/ciq-worker-project), the camera
+image quality analysis of test chart photos: started from a folder of images, it shows them in
+the browser (or in a window of its own), lets you draw regions and patch grids on a reduced
+preview, runs the analysis modules (MTF, colour, noise, vignetting, the sensor and dark series)
+with their options, shows the results as tables, curves and written files, keeps the run
+history and builds HTML reports and portal pages. Nothing leaves the machine: the server binds
+to `127.0.0.1` and only touches the folder it serves.
+
+It was `ciq-gui`, the `frontend/` of ciq-worker's repository (its history is kept here).
+ciq-worker is its submodule `import/ciq-worker` (branch `develop`), as for Photo View: the two
+TypeScript applications share the one backend.
+
+## Installing
+
+The packages are on the [latest release](https://github.com/ArkadiuszRaj/CIQ-View-release/releases/latest); the SHA-256 of every file is in its notes.
+
+| system | file | how |
+|--------|------|-----|
+| Windows 10/11 | `ciq-viewer-<version>-win64-setup.exe` | run it: installed for you, no administrator rights; the Start menu. Not signed: SmartScreen asks once, **More info → Run anyway** |
+| Windows, portable | `ciq-viewer-<version>-win64.zip` | unzip anywhere, run `ciq-viewer.exe` |
+| Debian, Ubuntu | `ciq-viewer_<version>_amd64.deb` | `sudo apt install ./ciq-viewer_<version>_amd64.deb`; the menu entry, `ciq-viewer` on the command line |
+| any Linux | `ciq-viewer-<version>-x86_64.AppImage` | `chmod +x` and run it |
+| macOS (Apple silicon) | `ciq-viewer-<version>-macos-arm64.tar.gz` | `tar xzf …`, then `./install.sh` in its folder (`--user`: without the password) |
+
+## Updates
+
+CIQ View looks for a newer release by itself and offers it at the bottom right: **Upgrade** fetches it, checks it against the SHA-256 of the release and installs it, **Start the new version** opens the same files in it. **Later** and **Skip this version** keep it as it is. The server fetches it, not the browser (it is not in the browser's downloads). On Windows the installer can replace the files only once the application is closed, so right after the fetch it closes (its other windows too, asked if open), runs `setup.exe /S` and opens the new version; its steps in `%LOCALAPPDATA%\ciq-viewer\ciq-viewer-upgrade.log`.
+
+## Running it
+
+```sh
+ciq-viewer                       # the current folder, in the browser
+ciq-viewer --app ~/shots/mtf     # in a window of its own (Edge, Chrome, Chromium)
+ciq-viewer ~/shots --port 5000 --no-open
+```
+
+## Using it
+
+The manual is in the window: **Help › Manual** (F1) opens it in the Help panel, in Polish
+(docs/podrecznik.md) or English (docs/manual.md), with
+its screenshots. The window is the one of the whole family of Start View (its interface
+manifest): a menu bar (File, Edit, View, Analysis, Help), a toolbar, the files and modules on
+the left, the photo with its palette of tools or the results, the panels Module, Export and Help
+on the rail at the right, a status bar; it works with a mouse and by touch.
+
+The shared code of the window (`src/client/shell/`) is a copy of View-Launcher/shell — it is
+not changed here; fixes and additions go to View-Launcher, then the whole folder is copied again
+(`rsync -a --delete ../View-Launcher/shell/ src/client/shell/`). The interface manifest is only
+in View-Launcher/docs/manifest-interfejsu.md.
+
+<img src="img/window.png" alt="The window of CIQ View" width="800">
+
+The modules and their results are described by ciq-worker, served by CIQ View under **Help ›
+Recipes of ciq-worker** (step by step with screenshots) and **Help › User manual of
+ciq-worker**: [docs/frontend.md](https://github.com/ArkadiuszRaj/ciq-worker-project/blob/develop/docs/frontend.md),
+`recipes.md`, `user-manual.md`.
+
+ciq-worker is looked for as: `--worker PATH`, `$CIQ`, the one of the package
+(`lib/ciq-viewer/ciq/ciq-worker`), the build of the submodule
+(`import/ciq-worker/build/ciq-worker`, `make ciq`), the `bin/` of an installation of ciq, then
+`PATH`. The Help (`ciq/docs` of the package, else `import/ciq-worker/docs`, `$CIQ_DOCS`) and the
+templates of the portal pages (`ciq/templates`, else the submodule's `scripts/templates`,
+`$CIQ_TEMPLATES_DIR`) come from ciq-worker's repository the same way. gnuplot (the graphs of the
+sensor series) is found on `PATH`, `C:\Program Files\gnuplot\bin` or as `$GNUPLOT`.
+
+The settings (recent folders) are in `~/.config/ciq-viewer` (Windows `%APPDATA%\ciq-viewer`),
+the cache (projects of read-only folders, the profile of the app window) in
+`~/.cache/ciq-viewer` (`%LOCALAPPDATA%\ciq-viewer`).
+
+## Licence
+
+GPL-3.0-only, © 2026 Arkadiusz Raj (hijax_pl). ciq-worker in the packages is linked statically
+with OpenCV (Apache-2.0), giflib (MIT) and LibRaw (LGPL-2.1 or CDDL-1.0): packaging/copyright.
+
+The packages hold ciq-worker with LibRaw (LGPL-2.1): the corresponding source of the whole program is given on request to the author (https://github.com/ArkadiuszRaj) — the licences of these libraries ask for it.
+
