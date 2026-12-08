@@ -15,7 +15,7 @@ history and builds HTML reports and portal pages. Nothing leaves the machine: th
 to `127.0.0.1` and only touches the folder it serves.
 
 It was `ciq-gui`, the `frontend/` of ciq-worker's repository (its history is kept here).
-ciq-worker is its submodule `import/ciq-worker` (branch `develop`), as for Photo View: the two
+ciq-worker is its submodule `import/ciq-worker` (branch `master`: the releases of ciq-worker, develop merged into it), as for Photo View: the two
 TypeScript applications share the one backend.
 
 ## Installing
