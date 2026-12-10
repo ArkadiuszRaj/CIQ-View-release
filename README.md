@@ -51,10 +51,12 @@ manifest): a menu bar (File, Edit, View, Analysis, Help), a toolbar, the files a
 the left, the photo with its palette of tools or the results, the panels Module, Export and Help
 on the rail at the right, a status bar; it works with a mouse and by touch.
 
-The shared code of the window (`src/client/shell/`) is a copy of View-Launcher/shell — it is
-not changed here; fixes and additions go to View-Launcher, then the whole folder is copied again
-(`rsync -a --delete ../View-Launcher/shell/ src/client/shell/`). The interface manifest is only
-in View-Launcher/docs/manifest-interfejsu.md.
+The shared code of the window (`src/view-shell/shell/`) and of the update
+(`src/view-shell/upgrade/`) is the git submodule `src/view-shell` (the View-Shell repository)
+and is not changed here: fixes and additions go to View-Shell, then the submodule is moved
+(`git -C src/view-shell pull && git add src/view-shell`; its `*.test.ts` run with `npm test`);
+after a clone `git submodule update --init` (make does it). The interface manifest is there
+too, `src/view-shell/docs/manifest-interfejsu.md`.
 
 <img src="img/window.png" alt="The window of CIQ View" width="800">
 
