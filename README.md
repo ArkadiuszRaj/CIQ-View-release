@@ -30,6 +30,10 @@ The packages are on the [latest release](https://github.com/ArkadiuszRaj/CIQ-Vie
 | any Linux | `ciq-viewer-<version>-x86_64.AppImage` | `chmod +x` and run it |
 | macOS (Apple silicon) | `ciq-viewer-<version>-macos-arm64.tar.gz` | `tar xzf …`, then `./install.sh` in its folder (`--user`: without the password) |
 
+The manual as PDF:
+[CIQ-View-manual.pdf](https://github.com/ArkadiuszRaj/CIQ-View-release/releases/latest/download/CIQ-View-manual.pdf),
+[CIQ-View-podrecznik.pdf](https://github.com/ArkadiuszRaj/CIQ-View-release/releases/latest/download/CIQ-View-podrecznik.pdf).
+
 ## Updates
 
 CIQ View looks for a newer release by itself and offers it at the bottom right: **Upgrade** fetches it, checks it against the SHA-256 of the release and installs it, **Start the new version** opens the same files in it. **Later** and **Skip this version** keep it as it is. The server fetches it, not the browser (it is not in the browser's downloads). On Windows the installer can replace the files only once the application is closed, so right after the fetch it closes (its other windows too, asked if open), runs `setup.exe /S` and opens the new version; its steps in `%LOCALAPPDATA%\ciq-viewer\ciq-viewer-upgrade.log`.
@@ -44,7 +48,7 @@ ciq-viewer ~/shots --port 5000 --no-open
 
 ## Using it
 
-The manual is in the window: **Help › Manual** (F1) opens it in the Help panel, in Polish
+The manual is in the window: **Help › Manual** (F1) opens it in a window of its own, in Polish
 (docs/podrecznik.md) or English (docs/manual.md), with
 its screenshots. The window is the one of the whole family of Start View (its interface
 manifest): a menu bar (File, Edit, View, Analysis, Help), a toolbar, the files and modules on
