@@ -15,8 +15,11 @@ history and builds HTML reports and portal pages. Nothing leaves the machine: th
 to `127.0.0.1` and only touches the folder it serves.
 
 It was `ciq-gui`, the `frontend/` of ciq-worker's repository (its history is kept here).
-ciq-worker is its submodule `import/ciq-worker` (branch `master`: the releases of ciq-worker, develop merged into it), as for Photo View: the two
-TypeScript applications share the one backend.
+ciq-worker comes from a release of CIQ (`ciq-worker-project`, the tag in `ciq.version`): `make ciq`
+and the packages download its archive of each system (`tools/ciq.sh`, gh: the repository is
+private) and check its SHA-256, nothing of it is compiled here; as for Photo View: the two
+TypeScript applications share the one backend. A newer ciq-worker: a release of CIQ, then its tag
+in `ciq.version` (and its `tests/golden` copied into `test-data/ciq/golden`).
 
 ## Installing
 
@@ -28,7 +31,7 @@ The packages are on the [latest release](https://github.com/ArkadiuszRaj/CIQ-Vie
 | Windows, portable | `ciq-viewer-<version>-win64.zip` | unzip anywhere, run `ciq-viewer.exe` |
 | Debian, Ubuntu | `ciq-viewer_<version>_amd64.deb` | `sudo apt install ./ciq-viewer_<version>_amd64.deb`; the menu entry, `ciq-viewer` on the command line |
 | any Linux | `ciq-viewer-<version>-x86_64.AppImage` | `chmod +x` and run it |
-| macOS (Apple silicon) | `ciq-viewer-<version>-macos-arm64.tar.gz` | `tar xzf …`, then `./install.sh` in its folder (`--user`: without the password) |
+| macOS (Apple silicon) | `ciq-viewer-<version>-macos-arm64.zip` | CIQ View.app: drag it into Applications; not signed by Apple, so the first time System Settings › Privacy & Security › Open Anyway. For the Terminal: `…-macos-arm64.tar.gz` with `./install.sh` |
 
 The manual as PDF:
 [CIQ-View-manual.pdf](https://github.com/ArkadiuszRaj/CIQ-View-release/releases/latest/download/CIQ-View-manual.pdf),
@@ -70,11 +73,9 @@ ciq-worker**: [docs/frontend.md](https://github.com/ArkadiuszRaj/ciq-worker-proj
 `recipes.md`, `user-manual.md`.
 
 ciq-worker is looked for as: `--worker PATH`, `$CIQ`, the one of the package
-(`lib/ciq-viewer/ciq/ciq-worker`), the build of the submodule
-(`import/ciq-worker/build/ciq-worker`, `make ciq`), the `bin/` of an installation of ciq, then
-`PATH`. The Help (`ciq/docs` of the package, else `import/ciq-worker/docs`, `$CIQ_DOCS`) and the
-templates of the portal pages (`ciq/templates`, else the submodule's `scripts/templates`,
-`$CIQ_TEMPLATES_DIR`) come from ciq-worker's repository the same way. gnuplot (the graphs of the
+(`lib/ciq-viewer/ciq/ciq-worker`; from the sources `ciq/ciq-worker` of `make ciq`), the `bin/` of
+an installation of ciq, then `PATH`. The Help (`ciq/docs`, `$CIQ_DOCS`) and the templates of the
+portal pages (`ciq/templates`, `$CIQ_TEMPLATES_DIR`) come with it the same way. gnuplot (the graphs of the
 sensor series) is found on `PATH`, `C:\Program Files\gnuplot\bin` or as `$GNUPLOT`.
 
 The settings (recent folders) are in `~/.config/ciq-viewer` (Windows `%APPDATA%\ciq-viewer`),
